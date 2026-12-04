@@ -48,12 +48,11 @@ export function CompanyIcon({ company, className, size = "md" }: CompanyIconProp
   return (
     <motion.div
       className={cn("shrink-0", className)}
-      animate={{ scale: [1, 1.02, 1] }}
-      transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
       whileHover={{
-        scale: 1.05,
-        boxShadow: `0 0 0 2px ${accent}33`,
+        scale: 1.03,
+        boxShadow: `0 0 0 2px ${accent}22`,
       }}
+      transition={{ duration: 0.2 }}
     >
       {icon}
     </motion.div>

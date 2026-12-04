@@ -2,28 +2,53 @@ export const profile = {
   name: "Charles Tsoi",
   title: "AI · Machine Learning · App Development",
   tagline:
-    "Fourteen years in enterprise delivery — now learning and building in AI, machine learning, and mobile products.",
+    "14 years bridging business strategy, systems architecture, and engineering delivery — now building production AI agents, ML products, and mobile apps.",
   location: "Hong Kong",
+  languages: ["English", "Cantonese", "Mandarin"],
   email: "charleschtsoi@gmail.com",
+  siteUrl: "https://charleschtsoi.vercel.app",
   links: {
     linkedin: "https://linkedin.com/in/charleschtsoi/",
     github: "https://github.com/Charleschtsoi",
     medium: "https://medium.com/@charleschtsoi",
   },
-  proofLine: "AI · ML · App development · Apple · Accenture · AAHK",
+  proofLine: "AI · ML · App Development · Apple · Accenture · AAHK",
   currentOccupation: "Assistant Manager, IT",
   yearsExperience: 14,
   careerSpan: "2012 – 2026",
   interviewerSubline:
-    "Experience with AI agents, machine learning, and app development — happy to help where I can contribute",
+    "Enterprise AI agents, event-driven architecture, and end-to-end product delivery across Tier-1 organizations.",
   ctaTagline:
-    "Open to collaborations, consulting, and full-time roles. If you have a problem in AI, ML, or app development, I’d be glad to talk.",
+    "Open to senior product, solutions architecture, and AI engineering collaborations or full-time roles.",
   availabilityLine:
-    "Available for AI, machine learning, and mobile app projects — from early PoC through shipping.",
+    "Available for AI, machine learning, and mobile app initiatives — from architectural PoC through production launch.",
   seoTitle: "AI, Machine Learning & App Development",
   seoDescription:
-    "Charles Tsoi — AI, machine learning, and app development. Enterprise LLM agents, production ML products, and mobile apps. Open to projects where I can help.",
+    "Charles Tsoi — 14 years in enterprise delivery across Apple, Airport Authority Hong Kong, HKJC, Accenture, and Cathay Pacific. Production LLM agents, ML products, and mobile apps.",
 };
+
+export const impactHighlights = [
+  {
+    value: "14 yrs",
+    label: "Enterprise delivery",
+    detail: "Apple · AAHK · HKJC · Accenture · Cathay",
+  },
+  {
+    value: "4h → 20m",
+    label: "AI ops reporting",
+    detail: "LLM monitoring agent across 63 AAHK systems",
+  },
+  {
+    value: "~80%",
+    label: "Faster query time",
+    detail: "10-week agentic AI PoC in testing",
+  },
+  {
+    value: "12×",
+    label: "Mobile MAU growth",
+    detail: "Cathay Pacific app (~10k → ~120k)",
+  },
+] as const;
 
 export type ChapterMetric = {
   value: string;
@@ -83,18 +108,18 @@ export const narrativeChapters: NarrativeChapter[] = [
     headline: "Six years at Cathay Pacific.",
     subheadline: "Where product ownership fundamentals took root",
     paragraphs: [
-      "I started at Cathay Pacific — six years as a Product Owner on their mobile app and related notification systems. During that time the app grew from roughly 10,000 to 120,000 monthly active users. That's where I learned backlog discipline, stakeholder negotiation, and how to integrate new frontends with older backends like PSS.",
+      "I started at Cathay Pacific — six years as a Product Owner on their mobile app and NotiFLY flight notification platform. During that time the app grew from roughly 10,000 to 120,000 monthly active users. That's where I learned backlog discipline, stakeholder negotiation, and how to integrate new frontends with older backends like Passenger Service Systems (PSS).",
       "Six years at one company also taught me what it means to own a product across its lifecycle — not only launch, but maintain and evolve it.",
     ],
     metrics: [
-      { value: "12x", label: "Mobile MAU growth (~10k → ~120k)" },
+      { value: "12×", label: "Mobile MAU growth (~10k → ~120k)" },
       { value: "6 years", label: "Lifecycle ownership" },
-      { value: "NotiFLY", label: "Modernised notifications" },
+      { value: "NotiFLY", label: "Modernised flight notifications" },
     ],
     highlights: [
-      "Product ownership on Cathay Pacific Mobile App — MAU ~10,000 → ~120,000 (12x)",
+      "Product ownership on Cathay Pacific Mobile App — MAU ~10,000 → ~120,000 (12×)",
       "Defined XML/JSON structures integrating mobile frontend with legacy Passenger Service Systems (PSS)",
-      "Helped revamp NotiFLY — migrated legacy notifications toward a modern messaging architecture",
+      "Helped revamp NotiFLY — migrated legacy flight notifications toward a modern messaging architecture",
     ],
     theme: "light",
   },
@@ -106,7 +131,7 @@ export const narrativeChapters: NarrativeChapter[] = [
     subheadline: "HKJC + Accenture",
     paragraphs: [
       "From there I moved through HKJC and Accenture. At Jockey Club, I worked on a Solace migration — moving core infrastructure from traditional REST APIs toward event-based messaging for real-time, high-concurrency betting in a regulated environment.",
-      "At Accenture, I spent more time on the architecture side — API contracts and helping teams shift from feature factories toward value-driven delivery.",
+      "At Accenture, I spent more time on the architecture side — defining Swagger API contracts and helping mobile squads shift from feature factories toward value-driven delivery.",
     ],
     metrics: [
       { value: "Solace", label: "REST → event-based messaging (HKJC)" },
@@ -127,8 +152,8 @@ export const narrativeChapters: NarrativeChapter[] = [
     headline: "A standard, not only a technology.",
     subheadline: "iWork serverless · Genmoji delivery",
     paragraphs: [
-      "Then Apple — two years as Engineering Project Manager, including work on the docserverless edge project, which moved numerical computation from server-side to user devices. What I took from Apple wasn't only a technology — it was a bar for how carefully decisions were reviewed, dependencies mapped, and releases evidenced.",
-      "That kind of care is what I try to bring into regulated, high-stakes environments.",
+      "Then Apple — two years as Engineering Project Manager, including work on docserverless (an edge-compute initiative moving numerical computation from server-side to user devices). What I took from Apple wasn't only a technology — it was a bar for how carefully decisions were reviewed, dependencies mapped, and releases evidenced.",
+      "After Apple, I spent six months consulting independently with SMEs and startups on Python, n8n, and LLM workflow automation — bridging straight into enterprise AI delivery.",
     ],
     metrics: [
       { value: "Edge", label: "docserverless — compute on devices" },
@@ -138,7 +163,8 @@ export const narrativeChapters: NarrativeChapter[] = [
     highlights: [
       "docserverless — numerical computation moved from server-side to edge user devices",
       "Partnered on iWork backend serverless migration — architectural reviews & dependency mapping",
-      "Helped unblock API dependencies across CoreML, UI Engineering, and QA",
+      "Helped unblock API dependencies across CoreML, UI Engineering, and QA for WWDC releases",
+      "Sept 2024 – Feb 2025: Independent consulting on Python, n8n, and LLM workflow automation",
     ],
     theme: "light",
   },
@@ -149,7 +175,7 @@ export const narrativeChapters: NarrativeChapter[] = [
     headline: "AI in production. Scope as a skill.",
     subheadline: "Airport Authority Hong Kong · Assistant Manager, IT",
     paragraphs: [
-      "At Airport Authority I've been involved in product design and vendor delivery for LLM-based agents in production, vendor technical due diligence, and keeping scope honest. One example: an infrastructure monitoring agent (Power Automate + Dynatrace + ServiceNow) that automated monthly health reporting for 63 production systems, cutting preparation from about 4 hours to 20 minutes per system. I also ran a 10-week agentic AI proof of concept — capacity-planning and report agents — that cut manual query time by about 80% in testing.",
+      "At Airport Authority Hong Kong I lead product design and vendor delivery for LLM-based agents in production, conduct vendor technical due diligence, and keep scope grounded in measurable outcomes. One example: an infrastructure monitoring agent (Power Automate + Dynatrace + ServiceNow) that automated monthly health reporting for 63 production systems, cutting preparation from about 4 hours to 20 minutes per system. I also ran a 10-week agentic AI proof of concept — capacity-planning and report agents — that cut manual query time by about 80% in testing.",
     ],
     metrics: [
       { value: "4h → 20m", label: "Health report prep per system (63 systems)" },
@@ -161,7 +187,7 @@ export const narrativeChapters: NarrativeChapter[] = [
       "Agentic AI proof of concept (capacity planning + report agents) — ~80% less manual query time in testing",
       "Vendor technical due diligence on Microsoft ecosystem — API, security, scalability",
       "Delivery support on a new Insurance System — legacy mainframe to cloud migration",
-      "Hands-on: LungLens live at lunglenshk.vercel.app — see Work page",
+      "Hands-on: LungLens live at lunglenshk.vercel.app & HK Tax Deduction Log on the App Store",
     ],
     theme: "light",
   },
@@ -172,13 +198,13 @@ export const narrativeChapters: NarrativeChapter[] = [
     headline: "Still learning.",
     subheadline: "CUHK MSc · Continuous learning",
     paragraphs: [
-      "I'm finishing my MSc in IT Management at CUHK, steering coursework toward AI and data science so I have more hands-on technical grounding behind the product and architecture work I do day to day.",
-      "Enterprise delivery experience plus formal study in data science and system design is how I try to stay useful across product, architecture, and AI initiatives.",
+      "I'm finishing my MSc in Information & Technology Management at CUHK, focusing coursework on AI, data science, and system design so hands-on engineering rigor backs up the product and architecture decisions I make every day.",
+      "Enterprise delivery experience paired with formal study in data science and shipping side products keeps my judgement sharp across product, architecture, and AI initiatives.",
     ],
     highlights: [
       "MSc IT Management, CUHK — focus: Data Science, AI, System Design (Expected Q1 2027)",
       "Certifications: PMP, PSPO I, PSM I, Solace Certified Event-Driven Architecture Practitioner",
-      "Hands-on repos and production work keep skills current alongside formal study",
+      "Hands-on production builds (LungLens, Art Globe, HK Tax Deduction Log) keep skills sharp alongside formal study",
     ],
     theme: "light",
   },
@@ -336,9 +362,10 @@ export const certifications = [
 export const chapterIds = narrativeChapters.map((c) => c.id);
 
 export const navLinks = [
-  { href: "/", label: "Home" },
+  { href: "/", label: "Resume" },
   { href: "/story", label: "Story" },
   { href: "/work", label: "Work" },
+  { href: "/showcase", label: "Showcase" },
   { href: "/contact", label: "Contact" },
 ];
 

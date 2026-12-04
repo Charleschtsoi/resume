@@ -21,7 +21,7 @@ export default function ShowcasePage() {
   return (
     <main
       id="main-content"
-      className="min-h-screen bg-[var(--apple-gray-100)] pt-24 pb-16"
+      className="min-h-screen bg-[var(--apple-gray-100)] pt-28 pb-16 md:pt-24"
     >
       <div className="mx-auto max-w-[980px] px-6 md:px-12">
         <PageHeader
@@ -35,8 +35,9 @@ export default function ShowcasePage() {
         </p>
 
         <p className="mt-6 text-sm text-muted-foreground">
-          {liveCount} live · {productionProjects.length - liveCount} repo-only —
-          click a project to expand details
+          {liveCount} live in production · {productionProjects.length - liveCount} open-source{" "}
+          {productionProjects.length - liveCount === 1 ? "repository" : "repositories"} — select any
+          project to inspect architecture and links
         </p>
 
         <div className="mt-10 space-y-4">

@@ -42,9 +42,9 @@ export type ProductionProject = {
 
 export const productionShowcaseIntro = {
   title: "Production showcase",
-  subtitle: "Live deployments, repos, and how they connect",
+  subtitle: "Live deployments, architecture, and repositories",
   framing:
-    "Curated production details for projects I've shipped — URLs, architecture, clone steps, and API endpoints. Expand a section during screen-share; add live URLs in this file as you deploy more.",
+    "Architecture notes, live links, and repositories for shipped web, AI, and mobile products. Expand any project to inspect its system flow, API surface, and setup steps.",
 };
 
 export const productionProjects: ProductionProject[] = [
@@ -145,11 +145,12 @@ export const productionProjects: ProductionProject[] = [
       {
         name: "BACKEND_API_BASE_URL",
         description:
-          "https://charleschtsoi-lunglens-backend.hf.space (Vercel env)",
+          "https://charleschtsoi-lunglens-backend.hf.space (configured in Vercel)",
       },
       {
         name: "BACKEND_API_KEY",
-        description: "Same as HF Space API_KEY — share privately, not in GitHub",
+        description:
+          "Server-only shared secret authenticating Vercel BFF requests to the Hugging Face Space",
         isSecret: true,
       },
     ],
@@ -180,9 +181,9 @@ export const productionProjects: ProductionProject[] = [
     ],
     notes: [
       {
-        title: "Sample backend inside frontend repo",
+        title: "Repository separation",
         body:
-          "LungLens/backend/main.py in the frontend repo is a lightweight sample only (Gemini health-check + generate-questions). It is not production inference — no full /api/v1/analyze ensemble. Teammates doing real uploads should use lunglens-backend, not only the monorepo backend/ folder.",
+          "Inference workloads and model weights live in the dedicated lunglens-backend FastAPI service on Hugging Face Spaces, keeping the Next.js frontend deployment lightweight on Vercel.",
       },
     ],
   },
@@ -323,41 +324,53 @@ export const productionProjects: ProductionProject[] = [
   },
   {
     slug: "resume",
-    name: "Motion Resume (this site)",
-    status: "repo-only",
+    name: "Career Portfolio & Interactive Resume (this site)",
+    status: "live",
     oneLiner:
-      "github.com/Charleschtsoi/resume — Apple-style narrative resume with presenter mode. Add Vercel live URL when deployed.",
+      "Next.js 16 + React 19 portfolio live at charleschtsoi.vercel.app — scannable one-page CV, interactive interview presenter mode, and production architecture showcase.",
     talkTrack:
-      "This site — scroll narrative, presenter mode, curated work and production showcase. Meta proof of presentation-first product thinking.",
+      "Built for both asynchronous recruiter screening and live interview screen-sharing — single-page printable CV, keyboard-driven presenter mode, and dynamic OG previews.",
     components: [
       {
         role: "frontend",
-        title: "Next.js resume site",
+        title: "Next.js 16 App Router site (Vercel)",
         repo: {
           url: "https://github.com/Charleschtsoi/resume",
           branch: "main",
         },
+        liveLinks: [
+          {
+            label: "Live site (Vercel)",
+            url: "https://charleschtsoi.vercel.app",
+          },
+          {
+            label: "Interview presenter mode",
+            url: "https://charleschtsoi.vercel.app/story?present=1",
+          },
+        ],
         contains: [
-          "Homepage narrative, presenter mode",
-          "/work curated GitHub",
-          "/showcase production deployments",
+          "Scannable, print-ready one-page CV homepage",
+          "Keyboard-navigable Career Story with Presenter Mode (?present=1)",
+          "Selected Work, Production Showcase, and Medium writing feed with archive fallback",
+          "Dynamic Open Graph image generation, sitemap, and Person JSON-LD",
         ],
         clone: {
-          label: "Clone",
+          label: "Clone & run locally",
           steps: [
             "git clone https://github.com/Charleschtsoi/resume.git",
             "cd resume",
-            "npm install",
+            "npm ci",
             "npm run dev   # http://localhost:3000",
           ],
         },
       },
     ],
-    notes: [
-      {
-        title: "Deploy",
-        body: "Import repo at vercel.com/new or run npx vercel --prod. Add live URL to liveLinks when ready.",
-      },
+    architectureSummary:
+      "Static + server-rendered Next.js 16 App Router deployment on Vercel with edge-cached Medium RSS/archive merging.",
+    architectureSteps: [
+      "Browser → https://charleschtsoi.vercel.app (Vercel Edge)",
+      "App Router RSC pages + /opengraph-image + /sitemap.xml",
+      "/api/medium → Medium feed + local archive merge (1h SWR cache)",
     ],
   },
 ];

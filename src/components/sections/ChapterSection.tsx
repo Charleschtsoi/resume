@@ -55,12 +55,12 @@ export function HeroSection({ chapter }: { chapter: NarrativeChapter }) {
           <p className="mt-3 text-center text-lg text-[var(--apple-gray-300)] md:text-xl">
             {profile.proofLine}
           </p>
-          <p className="mt-2 text-center text-base text-[var(--apple-gray-400)]">
+          <p className="mt-2 text-center text-base text-[var(--apple-gray-300)]/90">
             {profile.interviewerSubline}
           </p>
 
           <div className="mt-8 flex justify-center">
-            <p className="rounded-full border border-white/15 px-4 py-2 text-xs text-[var(--apple-gray-300)]">
+            <p className="rounded-full border border-white/20 px-4 py-2 text-xs text-[var(--apple-gray-100)]">
               {chapterTitle} · Career story
             </p>
           </div>
@@ -73,11 +73,11 @@ export function HeroSection({ chapter }: { chapter: NarrativeChapter }) {
               >
                 {chapter.headline}
               </h2>
-              <p className="mt-4 text-center text-sm tracking-wide text-[var(--apple-gray-400)] uppercase">
+              <p className="mt-4 text-center text-sm tracking-wide text-[var(--apple-gray-300)] uppercase">
                 {chapter.subheadline}
               </p>
               {chapter.openingLine && (
-                <p className="speaker-note mt-8 text-left text-base italic text-[var(--apple-gray-400)] md:text-lg">
+                <p className="speaker-note mt-8 text-left text-base italic text-[var(--apple-gray-300)] md:text-lg">
                   {chapter.openingLine}
                 </p>
               )}
@@ -96,7 +96,7 @@ export function HeroSection({ chapter }: { chapter: NarrativeChapter }) {
               </motion.h2>
               <motion.p
                 style={{ opacity: subOpacity }}
-                className="mt-4 text-center text-sm tracking-wide text-[var(--apple-gray-400)] uppercase"
+                className="mt-4 text-center text-sm tracking-wide text-[var(--apple-gray-300)] uppercase"
               >
                 {chapter.subheadline}
               </motion.p>
@@ -105,7 +105,7 @@ export function HeroSection({ chapter }: { chapter: NarrativeChapter }) {
                   initial={{ opacity: 0 }}
                   whileInView={{ opacity: 1 }}
                   viewport={{ once: true }}
-                  className="speaker-note mt-8 text-left text-base italic text-[var(--apple-gray-400)] md:text-lg"
+                  className="speaker-note mt-8 text-left text-base italic text-[var(--apple-gray-300)] md:text-lg"
                 >
                   {chapter.openingLine}
                 </motion.p>

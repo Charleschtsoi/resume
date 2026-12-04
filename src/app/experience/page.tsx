@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function ExperiencePage() {
   return (
-    <main id="main-content" className="min-h-screen bg-[var(--apple-gray-100)] pt-24 pb-16">
+    <main id="main-content" className="min-h-screen bg-[var(--apple-gray-100)] pt-28 pb-16 md:pt-24">
       <div className="mx-auto max-w-[980px] px-6 md:px-12">
         <PageHeader
           label="Experience"

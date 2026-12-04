@@ -17,7 +17,7 @@ const chapterLabels: Record<string, string> = {
 
 export function PresenterControls() {
   const pathname = usePathname();
-  const { isPresenterMode } = usePresenterMode();
+  const { isPresenterMode, setPresenterMode } = usePresenterMode();
   const isStoryPage = pathname === "/story";
   const reduceMotion = useReducedMotion();
   const [activeId, setActiveId] = useState<string>(presenterChapterOrder[0]);
@@ -51,7 +51,7 @@ export function PresenterControls() {
   }, [safeIndex, scrollToChapter]);
 
   useEffect(() => {
-    if (!isPresenterMode) return;
+    if (!isPresenterMode || !isStoryPage) return;
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (
@@ -65,19 +65,21 @@ export function PresenterControls() {
       if (e.key === "ArrowLeft") {
         e.preventDefault();
         goPrev();
-      }
-      if (e.key === "ArrowRight") {
+      } else if (e.key === "ArrowRight") {
         e.preventDefault();
         goNext();
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        setPresenterMode(false);
       }
     };
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isPresenterMode, goPrev, goNext]);
+  }, [isPresenterMode, isStoryPage, goPrev, goNext, setPresenterMode]);
 
   useEffect(() => {
-    if (!isPresenterMode) return;
+    if (!isPresenterMode || !isStoryPage) return;
 
     const ids = [...presenterChapterOrder];
     const observers: IntersectionObserver[] = [];
@@ -96,13 +98,13 @@ export function PresenterControls() {
     });
 
     return () => observers.forEach((o) => o.disconnect());
-  }, [isPresenterMode]);
+  }, [isPresenterMode, isStoryPage]);
 
   if (!isPresenterMode || !isStoryPage) return null;
 
   return (
     <div
-      className="fixed right-0 bottom-0 left-0 z-50 border-t border-white/10 bg-[var(--apple-black)]/95 px-4 py-3 backdrop-blur-xl md:px-6"
+      className="print:hidden fixed right-0 bottom-0 left-0 z-50 border-t border-white/10 bg-[var(--apple-black)]/95 px-4 py-3 backdrop-blur-xl md:px-6"
       role="toolbar"
       aria-label="Presenter navigation"
     >
@@ -126,12 +128,15 @@ export function PresenterControls() {
           >
             Next →
           </button>
-          <span className="hidden text-xs text-[var(--apple-gray-400)] sm:inline">
-            ← → keys
+          <span className="font-mono text-xs text-[var(--apple-gray-300)]">
+            {safeIndex + 1}/{presenterChapterOrder.length}
+          </span>
+          <span className="hidden text-xs text-[var(--apple-gray-300)] sm:inline">
+            · ← → keys · Esc exit
           </span>
         </div>
 
-        <div className="flex flex-wrap gap-2 overflow-x-auto pb-1">
+        <div className="flex flex-wrap gap-2 overflow-x-auto pb-1 md:pb-0">
           {presenterChapterOrder.map((id) => {
             const isActive = activeId === id;
             return (

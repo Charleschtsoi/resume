@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { WorkProject } from "@/content/github-work";
 import { StatusLabel } from "@/components/ui/StatusLabel";
+import { PresenterNote } from "@/components/layout/PresenterNote";
 
 type ProjectCardProps = {
   project: WorkProject;
@@ -12,7 +13,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   return (
     <article
       id={project.id}
-      className="flex h-full scroll-mt-24 flex-col border-t border-border pt-6"
+      className="flex h-full scroll-mt-24 flex-col rounded-2xl border border-border/80 bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <h3 className="text-xl font-semibold tracking-tight text-[var(--apple-black)]">
@@ -22,7 +23,9 @@ export function ProjectCard({ project }: ProjectCardProps) {
           {project.achievement && (
             <StatusLabel>
               {project.achievement === "Shipped"
-                ? "In production"
+                ? project.status === "live"
+                  ? "Live"
+                  : "In production"
                 : project.achievement}
             </StatusLabel>
           )}
@@ -32,11 +35,11 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </div>
       </div>
 
-      <p className="mt-2 text-lg font-medium text-[var(--apple-black)]/90">
+      <p className="mt-2 text-base font-medium text-[var(--apple-black)]/90">
         {project.headline}
       </p>
 
-      <dl className="mt-4 space-y-3 text-sm leading-relaxed">
+      <dl className="mt-4 flex-1 space-y-3 text-sm leading-relaxed">
         <div>
           <dt className="text-xs font-medium tracking-wide text-[var(--apple-blue)] uppercase">
             Role
@@ -61,7 +64,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         )}
         <div>
           <dt className="text-xs font-medium tracking-wide text-[var(--apple-blue)] uppercase">
-            What I built
+            What was built
           </dt>
           <dd className="mt-1 text-muted-foreground">{project.built}</dd>
         </div>
@@ -77,68 +80,66 @@ export function ProjectCard({ project }: ProjectCardProps) {
         )}
       </dl>
 
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="mt-5 flex flex-wrap gap-2">
         {project.tags.map((tag) => (
           <span
             key={tag}
-            className="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground"
+            className="rounded-full border border-border bg-[var(--apple-gray-100)] px-2.5 py-0.5 text-xs text-muted-foreground"
           >
             {tag}
           </span>
         ))}
         {project.language && (
-          <span className="rounded-full bg-white px-2.5 py-0.5 text-xs text-muted-foreground">
+          <span className="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground">
             {project.language}
           </span>
         )}
       </div>
 
-      {project.talkTrack && (
-        <p className="speaker-note mt-6 flex-1 text-sm leading-relaxed text-muted-foreground">
-          {project.talkTrack}
-        </p>
-      )}
+      <PresenterNote text={project.talkTrack} className="mt-5" />
 
-      <div className="mt-6 flex flex-wrap gap-3">
-        {project.liveUrl && (
-          <Link
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm font-medium text-[var(--apple-blue)] hover:underline"
-          >
-            View live →
-          </Link>
-        )}
-        {project.productionSlug && (
-          <Link
-            href={`/showcase#${project.productionSlug}`}
-            className="text-sm font-medium text-[var(--apple-blue)] hover:underline"
-          >
-            {isComingSoon ? "View details →" : "View production notes →"}
-          </Link>
-        )}
-        {project.repoUrl && (
-          <Link
-            href={project.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm font-medium text-[var(--apple-blue)] hover:underline"
-          >
-            View on GitHub →
-          </Link>
-        )}
-        {project.secondaryRepoUrl && (
-          <Link
-            href={project.secondaryRepoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm text-muted-foreground hover:text-[var(--apple-blue)] hover:underline"
-          >
-            Backend repo →
-          </Link>
-        )}
-      </div>
+      {(project.liveUrl || project.productionSlug || project.repoUrl) && (
+        <div className="mt-5 flex flex-wrap gap-4 border-t border-border pt-4">
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-medium text-[var(--apple-blue)] hover:underline"
+            >
+              View live →
+            </a>
+          )}
+          {project.productionSlug && (
+            <Link
+              href={`/showcase#${project.productionSlug}`}
+              className="text-sm font-medium text-[var(--apple-blue)] hover:underline"
+            >
+              {isComingSoon ? "View details →" : "Architecture notes →"}
+            </Link>
+          )}
+          {project.repoUrl && (
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-medium text-[var(--apple-blue)] hover:underline"
+            >
+              GitHub →
+            </a>
+          )}
+          {project.secondaryRepoUrl && (
+            <a
+              href={project.secondaryRepoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm text-muted-foreground hover:text-[var(--apple-blue)] hover:underline"
+            >
+              Backend repo →
+            </a>
+          )}
+        </div>
+      )}
     </article>
   );
 }

@@ -9,7 +9,7 @@ export type HeroStat = {
 
 export const heroStats: HeroStat[] = [
   { value: careerYears, label: "Years experience" },
-  { value: 6, label: "Employers" },
+  { value: experience.length, label: "Roles" },
   { value: certifications.length, label: "Certifications" },
 ];
 
@@ -25,35 +25,35 @@ export const valuePillars: ValuePillar[] = [
     id: "ai",
     title: "AI & ML",
     proof:
-      "Built LungLens — a full-stack AI health literacy tool using Hugging Face inference API (live at lunglenshk.vercel.app). Helped design an LLM-based monitoring agent at AAHK using Power Automate + Dynatrace API + ServiceNow.",
+      "Built LungLens — a full-stack AI health literacy tool using Hugging Face inference API (live at lunglenshk.vercel.app). Led product design and vendor delivery for an LLM monitoring agent at AAHK across 63 production systems.",
     standing: "In production",
   },
   {
     id: "product",
     title: "Product Management",
     proof:
-      "Fourteen years across Apple, HKJC, Cathay Pacific, and AAHK. At Cathay Pacific, the mobile app grew from ~10,000 to ~120,000 monthly active users (12x) during my ownership.",
+      "Fourteen years across Apple, HKJC, Cathay Pacific, and AAHK. At Cathay Pacific, the mobile app grew from ~10,000 to ~120,000 monthly active users (12×) during my ownership.",
     standing: "14 years delivering",
   },
   {
     id: "eda",
     title: "Event-Driven Architecture",
     proof:
-      "At HKJC, worked on a Solace migration — moving infrastructure from traditional REST APIs toward event-based messaging.",
+      "At HKJC, worked on a Solace migration — moving core infrastructure from traditional REST APIs toward event-based Pub/Sub messaging for real-time regulated workloads.",
     standing: "Deployed at HKJC",
   },
   {
     id: "edge",
     title: "Edge Computing",
     proof:
-      "At Apple, contributed to docserverless — moving numerical computation from server-side to edge user devices.",
+      "At Apple, contributed to docserverless — moving numerical computation from server-side to edge user devices alongside iWork serverless migration.",
     standing: "Shipped at Apple",
   },
 ];
 
 export const nowBuilding = {
   title: "Now",
-  body: "Designing 北辰 (North Star) — a Bazi/ZiWei astrology app inspired by Co-Star, targeting iOS. Writing about GenAI systems architecture on Medium.",
+  body: "Designing 北辰 (North Star) — a modern Bazi/ZiWei astrology app for iOS. Writing about GenAI systems architecture on Medium.",
   links: [
     { label: "Medium", href: "https://medium.com/@charleschtsoi" },
     { label: "North Star on Work", href: "/work#north-star" },
@@ -106,7 +106,7 @@ export const timelineMilestones: TimelineMilestone[] = [
     role: "Product Owner",
     chapterTitle: "Mobile product ownership",
     teaser: [
-      "Cathay Pacific mobile app grew from ~10,000 to ~120,000 monthly active users (12x) during my ownership",
+      "Cathay Pacific mobile app grew from ~10,000 to ~120,000 monthly active users (12×) during my ownership",
       "Owned product lifecycle and PSS integration across six years",
     ],
     storyAnchor: "cathay",
@@ -169,18 +169,18 @@ export const strengthTabs: StrengthTab[] = [
       "AAHK LLM monitoring agent — Power Automate + Dynatrace + ServiceNow; product design and vendor delivery",
       "AAHK agentic AI proof of concept — ~80% less manual query time in testing",
       "Writing on GenAI systems architecture and multimodal AI on Medium",
-      "MSc coursework in data science, AI, and system design",
+      "MSc coursework in data science, AI, and system design at CUHK",
     ],
   },
   {
     id: "product",
     label: "Product",
-    metric: { value: "12x", label: "Cathay mobile MAU growth (~10k → ~120k)" },
+    metric: { value: "12×", label: "Cathay mobile MAU growth (~10k → ~120k)" },
     bullets: [
       "Fourteen years across Apple, HKJC, Cathay Pacific, and AAHK",
-      "Currently designing 北辰 (North Star) — Bazi/ZiWei astrology app for iOS",
-      "Hands-on builds: LungLens, Hermes, Product Tax Deduction Log",
-      "Open to collaborations, consulting, and full-time roles where I can help",
+      "Shipped HK Tax Deduction Log (扣稅簿) live on the Hong Kong Apple App Store",
+      "Hands-on consumer builds: LungLens, Art Globe, Hermes, and 北辰 (North Star)",
+      "Open to senior product, solutions architecture, and AI delivery roles",
     ],
   },
   {
@@ -188,10 +188,10 @@ export const strengthTabs: StrengthTab[] = [
     label: "Architecture",
     metric: { value: "14 years", label: "Enterprise delivery since 2012" },
     bullets: [
-      "HKJC Solace migration — traditional APIs toward event-based messaging",
+      "HKJC Solace migration — traditional APIs toward event-based Pub/Sub messaging",
       "Apple docserverless — edge computing for numerical workloads",
-      "Vendor technical evaluation — API, security, scalability",
-      "Available for AI, ML, and app development projects",
+      "Vendor technical due diligence — API capabilities, security protocols, scalability",
+      "API contracts (Swagger/OpenAPI) cutting integration rework by ~20%",
     ],
   },
 ];
@@ -211,31 +211,31 @@ export const featuredLinks: FeaturedLink[] = [
     id: "lunglens",
     title: "LungLens",
     headline:
-      "Solo-built AI health literacy tool — bilingual X-ray education, live on Vercel",
+      "Solo-built bilingual AI chest X-ray literacy app — Next.js on Vercel + FastAPI on Hugging Face.",
     href: "https://lunglenshk.vercel.app",
     external: true,
     tag: "AI / ML",
-    status: "In production",
+    status: "Live",
   },
   {
     id: "aahk-agent",
     title: "AAHK LLM Monitoring Agent",
     headline:
-      "Health reporting for 63 production systems — ~4 hours → 20 minutes of prep per system",
+      "Automated monthly health reporting across 63 production systems — ~4 hours → 20 minutes per system.",
     href: "/work#aahk-llm-monitoring-agent",
     tag: "Enterprise AI",
-    status: "In production",
+    status: "Production",
   },
   {
-    id: "north-star",
-    title: "北辰 (North Star)",
+    id: "tax-deduction-log",
+    title: "HK Tax Deduction Log (扣稅簿)",
     headline:
-      "Bazi/ZiWei astrology app for iOS — design phase, user stories mapped",
-    href: "/work#north-star",
-    tag: "Mobile",
-    status: "In progress",
+      "React Native + Expo iOS app for tracking tax-deductible expenses — live on the Hong Kong App Store.",
+    href: "/showcase#product-tax-deduction-log",
+    tag: "iOS App",
+    status: "App Store",
   },
 ];
 
-/** Employer count for stats — derived from experience list */
+/** Role count for stats — derived from experience list */
 export const tierOneEmployerCount = experience.length;

@@ -12,7 +12,7 @@ export default function BlogPage() {
   return (
     <main
       id="main-content"
-      className="min-h-screen bg-[var(--apple-gray-100)] pt-24 pb-16"
+      className="min-h-screen bg-[var(--apple-gray-100)] pt-28 pb-16 md:pt-24"
     >
       <div className="mx-auto max-w-[980px] px-6 md:px-12">
         <p className="section-label">
@@ -22,10 +22,8 @@ export default function BlogPage() {
           Thinking in public.
         </h1>
         <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-          Notes on GenAI systems, transformers, and multimodal AI — published on
-          Medium. Latest posts sync from Medium; older stories are kept in the
-          site archive because Medium&apos;s RSS feed only returns the newest
-          ~10.
+          Essays on enterprise AI agents, event-driven architecture,
+          transformers, and multimodal systems — published on Medium.
         </p>
 
         <div className="mt-12">

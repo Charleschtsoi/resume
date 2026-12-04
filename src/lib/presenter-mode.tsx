@@ -31,23 +31,37 @@ const PresenterContext = createContext<PresenterContextValue | null>(null);
 
 function readPresenterMode(): boolean {
   if (typeof window === "undefined") return false;
-  const fromUrl = new URLSearchParams(window.location.search).get("present") === "1";
-  const fromStorage = sessionStorage.getItem(STORAGE_KEY) === "1";
-  return fromUrl || fromStorage;
+  const urlParam = new URLSearchParams(window.location.search).get("present");
+  if (urlParam === "1") return true;
+  if (urlParam === "0") return false;
+  return sessionStorage.getItem(STORAGE_KEY) === "1";
 }
 
 function writePresenterMode(enabled: boolean) {
   sessionStorage.setItem(STORAGE_KEY, enabled ? "1" : "0");
   document.documentElement.dataset.presenter = enabled ? "true" : "false";
+  try {
+    const url = new URL(window.location.href);
+    if (enabled) {
+      url.searchParams.set("present", "1");
+    } else {
+      url.searchParams.delete("present");
+    }
+    window.history.replaceState(window.history.state, "", url.toString());
+  } catch {
+    // Ignore history API errors in restricted environments
+  }
   window.dispatchEvent(new Event(PRESENTER_EVENT));
 }
 
 function subscribe(callback: () => void) {
   window.addEventListener(PRESENTER_EVENT, callback);
   window.addEventListener("storage", callback);
+  window.addEventListener("popstate", callback);
   return () => {
     window.removeEventListener(PRESENTER_EVENT, callback);
     window.removeEventListener("storage", callback);
+    window.removeEventListener("popstate", callback);
   };
 }
 

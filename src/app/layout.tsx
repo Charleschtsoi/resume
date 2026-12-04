@@ -5,17 +5,65 @@ import { SiteNav } from "@/components/layout/SiteNav";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { PageFooter } from "@/components/layout/PageFooter";
 import { PresenterShell } from "@/components/providers/PresenterShell";
-import { profile } from "@/content/resume";
+import { education, profile } from "@/content/resume";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(profile.siteUrl),
   title: `${profile.name} — ${profile.seoTitle}`,
   description: profile.seoDescription,
+  authors: [{ name: profile.name, url: profile.siteUrl }],
+  alternates: {
+    canonical: "/",
+  },
+  keywords: [
+    "Charles Tsoi",
+    "AI Product Owner",
+    "Solutions Architecture",
+    "LLM Agents",
+    "Event-Driven Architecture",
+    "Solace",
+    "Apple",
+    "Airport Authority Hong Kong",
+    "Hong Kong",
+  ],
   openGraph: {
     title: `${profile.name} — ${profile.seoTitle}`,
     description: profile.tagline,
+    url: profile.siteUrl,
+    siteName: `${profile.name} — Career Portfolio`,
+    locale: "en_US",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: `${profile.name} — ${profile.seoTitle}`,
+    description: profile.tagline,
+  },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.currentOccupation,
+  description: profile.seoDescription,
+  url: profile.siteUrl,
+  email: `mailto:${profile.email}`,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: profile.location,
+  },
+  knowsLanguage: profile.languages,
+  alumniOf: education.map((edu) => ({
+    "@type": "CollegeOrUniversity",
+    name: edu.school,
+  })),
+  sameAs: [
+    profile.links.linkedin,
+    profile.links.github,
+    profile.links.medium,
+  ],
 };
 
 export default function RootLayout({
@@ -29,6 +77,10 @@ export default function RootLayout({
       className={`${GeistSans.variable} ${GeistMono.variable} h-full`}
     >
       <body className={`${GeistSans.className} min-h-full`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <PresenterShell>
           <SkipLink />
           <SiteNav />

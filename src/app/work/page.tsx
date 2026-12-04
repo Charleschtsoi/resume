@@ -29,7 +29,7 @@ export default function WorkPage() {
   return (
     <main
       id="main-content"
-      className="min-h-screen bg-[var(--apple-gray-100)] pt-24 pb-16"
+      className="min-h-screen bg-[var(--apple-gray-100)] pt-28 pb-16 md:pt-24"
     >
       <div className="mx-auto max-w-[1200px] px-6 md:px-12">
         <PageHeader
@@ -42,21 +42,20 @@ export default function WorkPage() {
           {githubWorkIntro.framingParagraph}
         </p>
 
-        <div className="mt-6">
-          <Button asChild variant="outline">
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Button
+            asChild
+            className="bg-[var(--apple-blue)] text-white hover:bg-[var(--apple-blue-hover)]"
+          >
             <Link href="/showcase">See live deployments →</Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link href="/story">Career narrative</Link>
           </Button>
         </div>
 
         <div className="mt-12">
           <ValuePillars />
-        </div>
-
-        <div className="mt-8 border border-border bg-white p-6 md:p-8">
-          <p className="section-label">Opening line</p>
-          <p className="speaker-note mt-3 text-base italic text-muted-foreground">
-            {githubWorkIntro.openingScript}
-          </p>
         </div>
 
         {pillarOrder.map((pillar) => (
@@ -69,10 +68,10 @@ export default function WorkPage() {
 
         <section className="mt-16" aria-labelledby="optional-projects">
           <h2 id="optional-projects" className="section-label">
-            Also worth a look
+            Additional builds &amp; experiments
           </h2>
           <p className="mt-2 text-lg font-semibold text-[var(--apple-black)]">
-            Side projects and experiments
+            Interactive tools, mobile builds, and AI evaluations
           </p>
           <div className="mt-6 grid gap-8 md:grid-cols-2">
             {optionalProjects.map((project) => (
@@ -81,18 +80,7 @@ export default function WorkPage() {
           </div>
         </section>
 
-        <section className="mt-16 border border-border bg-white p-8">
-          <p className="section-label">Closing line</p>
-          <p className="speaker-note mt-3 text-base italic text-muted-foreground">
-            {githubWorkIntro.closingScript}
-          </p>
-          <p className="mt-6 text-sm text-muted-foreground">
-            Short on time? Show LungLens and the AAHK LLM agent, then link to full
-            experience.
-          </p>
-        </section>
-
-        <div className="mt-12 flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap">
+        <div className="mt-16 flex flex-col items-start gap-4 border-t border-border pt-10 sm:flex-row sm:flex-wrap">
           <Button
             asChild
             size="lg"
@@ -107,10 +95,10 @@ export default function WorkPage() {
             </Link>
           </Button>
           <Button asChild variant="outline" size="lg">
-            <Link href="/">Back to home →</Link>
+            <Link href="/showcase">Production showcase →</Link>
           </Button>
           <Button asChild variant="outline" size="lg">
-            <Link href="/experience">Experience →</Link>
+            <Link href="/experience">Full experience →</Link>
           </Button>
         </div>
       </div>

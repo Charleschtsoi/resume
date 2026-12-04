@@ -14,27 +14,31 @@ export function ComponentBlock({ component }: ComponentBlockProps) {
         {component.title}
       </h4>
 
-      {component.repo && (
+      {(component.repo || (component.liveLinks && component.liveLinks.length > 0)) && (
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[280px] text-left text-sm">
             <tbody>
-              <tr className="border-b border-border">
-                <th className="py-2 pr-4 font-medium text-muted-foreground">GitHub</th>
-                <td className="py-2">
-                  <a
-                    href={component.repo.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[var(--apple-blue)] hover:underline"
-                  >
-                    {component.repo.url.replace("https://github.com/", "")}
-                  </a>
-                </td>
-              </tr>
-              <tr className="border-b border-border">
-                <th className="py-2 pr-4 font-medium text-muted-foreground">Branch</th>
-                <td className="py-2">{component.repo.branch}</td>
-              </tr>
+              {component.repo && (
+                <>
+                  <tr className="border-b border-border">
+                    <th className="py-2 pr-4 font-medium text-muted-foreground">GitHub</th>
+                    <td className="py-2">
+                      <a
+                        href={component.repo.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[var(--apple-blue)] hover:underline"
+                      >
+                        {component.repo.url.replace("https://github.com/", "")}
+                      </a>
+                    </td>
+                  </tr>
+                  <tr className="border-b border-border last:border-0">
+                    <th className="py-2 pr-4 font-medium text-muted-foreground">Branch</th>
+                    <td className="py-2">{component.repo.branch}</td>
+                  </tr>
+                </>
+              )}
               {component.liveLinks?.map((link) => (
                 <tr key={link.url} className="border-b border-border last:border-0">
                   <th className="py-2 pr-4 font-medium text-muted-foreground">
