@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Check, Copy, Download, Printer } from "lucide-react";
+import { Check, Copy, Download, Printer, Sparkles } from "lucide-react";
 
 type HomeActionsProps = {
   email: string;
@@ -21,6 +21,14 @@ export function HomeActions({ email }: HomeActionsProps) {
     }
   }
 
+  function handleJumpToAi() {
+    const section = document.getElementById("recruiter-ai");
+    section?.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.setTimeout(() => {
+      document.getElementById("recruiter-ai-input")?.focus();
+    }, 350);
+  }
+
   return (
     <div className="print:hidden mt-6 flex flex-wrap items-center gap-2.5">
       <a
@@ -33,6 +41,15 @@ export function HomeActions({ email }: HomeActionsProps) {
         <Download className="h-3.5 w-3.5" aria-hidden />
         Download PDF
       </a>
+      <button
+        id="home-match-jd"
+        type="button"
+        onClick={handleJumpToAi}
+        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--apple-blue)]/40 bg-[var(--apple-blue)]/5 px-4 py-2 text-xs font-medium text-[var(--apple-blue)] transition hover:border-[var(--apple-blue)] hover:bg-[var(--apple-blue)]/10"
+      >
+        <Sparkles className="h-3.5 w-3.5" aria-hidden />
+        Match a JD (AI)
+      </button>
       <Link
         id="home-career-story"
         href="/story"

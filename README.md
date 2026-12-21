@@ -43,8 +43,9 @@ An editorial, recruiter-friendly career portfolio built with **Next.js 16**, **R
 
 This repository itself serves as a sample of production web engineering:
 
-- **Next.js 16 App Router + React 19** — Server Components by default, isolated Client Components only for motion, clipboard/print actions, and Presenter Mode state.
-- **Typed Single Source of Truth** — All resume data, case studies, and deployment specs live in [`src/content/`](src/content/) so updates propagate consistently across pages, JSON-LD, and Open Graph cards.
+- **Next.js 16 App Router + React 19** — Server Components by default, isolated Client Components only for motion, recruiter AI interactions, clipboard/print actions, and Presenter Mode state.
+- **Automated Recruiter AI & JD Fit Assistant (`/` + `/api/recruiter-chat`)** — Lets recruiters paste a Job Description or ask follow-up questions grounded live in **Resume content**, **GitHub public repositories**, and **Medium essays**. Runs immediately via a built-in grounded retrieval engine and upgrades automatically when `OPENAI_API_KEY` or `GEMINI_API_KEY` is added in Vercel.
+- **Typed Single Source of Truth** — All resume data, case studies, and deployment specs live in [`src/content/`](src/content/) so updates propagate consistently across pages, the AI knowledge context, JSON-LD, and Open Graph cards.
 - **Presenter Mode (URL + Keyboard Synced)** — Navigating to `/story?present=1` enables a screen-share-friendly layout with bottom chapter pills, `←` / `→` slide jumps, `Esc` to exit, and presenter-only talk tracks on `/work` and `/showcase` (never leaked to standard recruiter views).
 - **SEO, Social Previews & Print Readiness** — Dynamic 1200×630 Open Graph card via `next/og` ([`src/app/opengraph-image.tsx`](src/app/opengraph-image.tsx)), `Person` JSON-LD schema, [`sitemap.ts`](src/app/sitemap.ts), [`robots.ts`](src/app/robots.ts), custom [`not-found.tsx`](src/app/not-found.tsx), security headers in [`next.config.ts`](next.config.ts), and dedicated `@media print` styling.
 - **Resilient Integrations** — `/api/medium` merges live Medium articles with a versioned local archive under 1-hour SWR caching; `/contact` supports server-side Resend delivery when `RESEND_API_KEY` is configured and automatically degrades to a validated `mailto:` draft composer + one-click copy when unconfigured.
@@ -145,6 +146,9 @@ Optional environment variables (see [`.env.example`](.env.example)):
 
 | Variable | Required | Behavior |
 |---|---|---|
+| `OPENAI_API_KEY` | Optional | Upgrades `/api/recruiter-chat` to OpenAI (default `gpt-4o-mini`, override via `OPENAI_MODEL`). When unset, falls back to Gemini or the built-in grounded retrieval engine. |
+| `GEMINI_API_KEY` | Optional | Upgrades `/api/recruiter-chat` to Google Gemini (default `gemini-2.5-flash`, override via `GEMINI_MODEL`). |
+| `GITHUB_TOKEN` | Optional | Increases GitHub API rate limits when syncing public repositories into the recruiter knowledge snapshot. |
 | `RESEND_API_KEY` | Optional | Enables direct server-side email submission on `/contact` via Resend. When omitted, `/contact` cleanly falls back to a pre-filled `mailto:` composer + copy email button. |
 | `RESEND_FROM_EMAIL` | Optional | Custom verified sender address for Resend (defaults to `Portfolio Contact <onboarding@resend.dev>`). |
 

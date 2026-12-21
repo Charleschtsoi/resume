@@ -10,6 +10,7 @@ import {
 } from "@/content/resume";
 import { featuredLinks } from "@/content/homepage";
 import { HomeActions } from "@/components/sections/HomeActions";
+import { RecruiterAssistant } from "@/components/sections/RecruiterAssistant";
 
 export function HomeResume() {
   return (
@@ -97,6 +98,8 @@ export function HomeResume() {
             </div>
           ))}
         </section>
+
+        <RecruiterAssistant />
 
         <section className="mt-10 print:mt-6" aria-labelledby="experience-heading">
           <div className="flex items-baseline justify-between gap-4">

@@ -350,6 +350,7 @@ export const productionProjects: ProductionProject[] = [
         ],
         contains: [
           "Scannable, print-ready one-page CV homepage",
+          "Recruiter AI JD Fit & Q&A Assistant grounded in Resume + live GitHub + Medium",
           "Keyboard-navigable Career Story with Presenter Mode (?present=1)",
           "Selected Work, Production Showcase, and Medium writing feed with archive fallback",
           "Dynamic Open Graph image generation, sitemap, and Person JSON-LD",
@@ -366,10 +367,10 @@ export const productionProjects: ProductionProject[] = [
       },
     ],
     architectureSummary:
-      "Static + server-rendered Next.js 16 App Router deployment on Vercel with edge-cached Medium RSS/archive merging.",
+      "Static + server-rendered Next.js 16 App Router deployment on Vercel with live GitHub & Medium knowledge sync for the Recruiter AI assistant.",
     architectureSteps: [
       "Browser → https://charleschtsoi.vercel.app (Vercel Edge)",
-      "App Router RSC pages + /opengraph-image + /sitemap.xml",
+      "/api/recruiter-chat → Resume + GitHub API + Medium feed → OpenAI / Gemini / Grounded Engine",
       "/api/medium → Medium feed + local archive merge (1h SWR cache)",
     ],
   },
