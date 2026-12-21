@@ -2,13 +2,18 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Check, Copy, Download, Printer, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Copy, Download, Printer } from "lucide-react";
 
 type HomeActionsProps = {
   email: string;
+  links: {
+    linkedin: string;
+    github: string;
+    medium: string;
+  };
 };
 
-export function HomeActions({ email }: HomeActionsProps) {
+export function HomeActions({ email, links }: HomeActionsProps) {
   const [copied, setCopied] = useState(false);
 
   async function handleCopyEmail() {
@@ -21,76 +26,92 @@ export function HomeActions({ email }: HomeActionsProps) {
     }
   }
 
-  function handleJumpToAi() {
-    const section = document.getElementById("recruiter-ai");
-    section?.scrollIntoView({ behavior: "smooth", block: "start" });
-    window.setTimeout(() => {
-      document.getElementById("recruiter-ai-input")?.focus();
-    }, 350);
-  }
-
   return (
-    <div className="print:hidden mt-6 flex flex-wrap items-center gap-2.5">
-      <a
-        id="home-download-pdf"
-        href="/resume.pdf"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center gap-1.5 rounded-full bg-[var(--apple-blue)] px-4 py-2 text-xs font-medium text-white transition hover:bg-[var(--apple-blue-hover)]"
-      >
-        <Download className="h-3.5 w-3.5" aria-hidden />
-        Download PDF
-      </a>
-      <button
-        id="home-match-jd"
-        type="button"
-        onClick={handleJumpToAi}
-        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--apple-blue)]/40 bg-[var(--apple-blue)]/5 px-4 py-2 text-xs font-medium text-[var(--apple-blue)] transition hover:border-[var(--apple-blue)] hover:bg-[var(--apple-blue)]/10"
-      >
-        <Sparkles className="h-3.5 w-3.5" aria-hidden />
-        Match a JD (AI)
-      </button>
-      <Link
-        id="home-career-story"
-        href="/story"
-        className="inline-flex items-center rounded-full border border-border bg-white px-4 py-2 text-xs font-medium text-[var(--apple-black)] transition hover:border-[var(--apple-blue)] hover:text-[var(--apple-blue)]"
-      >
-        Career story →
-      </Link>
-      <Link
-        id="home-live-showcase"
-        href="/showcase"
-        className="inline-flex items-center rounded-full border border-border bg-white px-4 py-2 text-xs font-medium text-[var(--apple-black)] transition hover:border-[var(--apple-blue)] hover:text-[var(--apple-blue)]"
-      >
-        Live showcase
-      </Link>
-      <button
-        id="home-copy-email"
-        type="button"
-        onClick={handleCopyEmail}
-        className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3.5 py-2 text-xs font-medium text-muted-foreground transition hover:border-[var(--apple-blue)] hover:text-[var(--apple-black)]"
-      >
-        {copied ? (
-          <>
-            <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden />
-            Copied email
-          </>
-        ) : (
-          <>
-            <Copy className="h-3.5 w-3.5" aria-hidden />
-            Copy email
-          </>
-        )}
-      </button>
-      <button
-        id="home-print-cv"
-        type="button"
-        onClick={() => window.print()}
-        className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3.5 py-2 text-xs font-medium text-muted-foreground transition hover:border-[var(--apple-blue)] hover:text-[var(--apple-black)]"
-      >
-        <Printer className="h-3.5 w-3.5" aria-hidden />
-        Print
-      </button>
+    <div className="print:hidden mt-7 space-y-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <a
+          id="home-download-pdf"
+          href="/resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-full bg-[var(--apple-black)] px-5 py-2.5 text-xs font-medium text-[#f6f4ef] transition hover:bg-[#2a2a28]"
+        >
+          <Download className="h-3.5 w-3.5" aria-hidden />
+          Download PDF
+        </a>
+        <Link
+          id="home-career-story"
+          href="/story"
+          className="inline-flex items-center gap-1.5 rounded-full border border-border bg-transparent px-5 py-2.5 text-xs font-medium text-[var(--apple-black)] transition hover:border-[var(--apple-black)]"
+        >
+          Career story
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+        </Link>
+        <Link
+          id="home-live-showcase"
+          href="/showcase"
+          className="inline-flex items-center rounded-full px-3 py-2.5 text-xs font-medium text-muted-foreground transition hover:text-[var(--apple-black)]"
+        >
+          Showcase
+        </Link>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
+        <button
+          id="home-copy-email"
+          type="button"
+          onClick={handleCopyEmail}
+          className="inline-flex items-center gap-1.5 font-mono text-[12px] text-[var(--apple-black)] transition hover:text-[var(--apple-blue)]"
+        >
+          {copied ? (
+            <>
+              <Check className="h-3.5 w-3.5 text-emerald-700" aria-hidden />
+              Copied {email}
+            </>
+          ) : (
+            <>
+              {email}
+              <Copy className="h-3 w-3 text-muted-foreground" aria-hidden />
+            </>
+          )}
+        </button>
+        <span className="text-border" aria-hidden>
+          /
+        </span>
+        <a
+          href={links.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="transition hover:text-[var(--apple-black)]"
+        >
+          LinkedIn
+        </a>
+        <a
+          href={links.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="transition hover:text-[var(--apple-black)]"
+        >
+          GitHub
+        </a>
+        <a
+          href={links.medium}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="transition hover:text-[var(--apple-black)]"
+        >
+          Medium
+        </a>
+        <button
+          id="home-print-cv"
+          type="button"
+          onClick={() => window.print()}
+          className="inline-flex items-center gap-1 transition hover:text-[var(--apple-black)]"
+        >
+          <Printer className="h-3 w-3" aria-hidden />
+          Print CV
+        </button>
+      </div>
     </div>
   );
 }

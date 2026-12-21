@@ -91,10 +91,10 @@ function NavInner({
 
   return (
     <>
-      <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between px-6 md:h-16 md:px-12">
+      <div className="mx-auto flex h-14 max-w-[1140px] items-center justify-between px-6 md:h-16 md:px-10">
         <Link
           href="/"
-          className={`text-sm font-semibold tracking-tight md:text-base ${
+          className={`font-serif text-xl tracking-tight md:text-2xl ${
             useDarkText ? "text-[var(--apple-black)]" : "text-[var(--apple-gray-100)]"
           }`}
         >
