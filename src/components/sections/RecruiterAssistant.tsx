@@ -47,13 +47,20 @@ const QUICK_QUESTIONS = [
 ];
 
 function renderInlineFormatting(text: string): ReactNode[] {
-  const parts = text.split(/(\*\*[^*]+\*\*|https?:\/\/[^\s)]+)/g);
+  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|https?:\/\/[^\s)]+)/g);
   return parts.map((part, i) => {
     if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
       return (
         <strong key={i} className="font-semibold text-[var(--apple-black)]">
           {part.slice(2, -2)}
         </strong>
+      );
+    }
+    if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
+      return (
+        <em key={i} className="italic text-[var(--apple-black)]/80">
+          {part.slice(1, -1)}
+        </em>
       );
     }
     if (/^https?:\/\//.test(part)) {
@@ -227,6 +234,7 @@ export function RecruiterAssistant() {
             citations?: Citation[];
             engine?: "openai" | "gemini" | "built-in";
             providerModel?: string;
+            kind?: "jd-analysis" | "qa" | "prompt-guidance";
             knowledgeMeta?: KnowledgeMeta;
             error?: string;
           })
@@ -252,8 +260,8 @@ export function RecruiterAssistant() {
       };
 
       setMessages([...nextMessages, assistantMsg]);
-      // After a JD check, switch input convenience to follow-up Q&A
-      if (submitMode === "jd-fit") {
+      // After a real JD fit analysis, switch convenience mode to follow-up Q&A
+      if (submitMode === "jd-fit" && data.kind !== "prompt-guidance") {
         setMode("qa");
       }
     } catch (err) {
@@ -382,18 +390,16 @@ export function RecruiterAssistant() {
             </button>
           </div>
 
-          <div className="flex items-center gap-2">
-            {messages.length === 0 && (
-              <button
-                id="ai-try-sample-jd"
-                type="button"
-                disabled={loading}
-                onClick={handleTrySampleJd}
-                className="text-xs font-medium text-[var(--apple-blue)] hover:underline disabled:opacity-50"
-              >
-                Try sample JD →
-              </button>
-            )}
+          <div className="flex items-center gap-3">
+            <button
+              id="ai-try-sample-jd"
+              type="button"
+              disabled={loading}
+              onClick={handleTrySampleJd}
+              className="text-xs font-medium text-[var(--apple-blue)] hover:underline disabled:opacity-50"
+            >
+              Try sample JD →
+            </button>
             {messages.length > 0 && (
               <button
                 id="ai-reset-chat"

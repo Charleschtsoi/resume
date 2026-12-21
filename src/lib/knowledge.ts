@@ -26,6 +26,7 @@ export type KnowledgeGitHubRepo = {
   homepage: string | null;
   updatedAt: string;
   source: "live" | "curated";
+  isCurated?: boolean;
 };
 
 export type KnowledgeMediumArticle = {
@@ -88,6 +89,7 @@ function buildCuratedRepos(): KnowledgeGitHubRepo[] {
       homepage: project.liveUrl ?? null,
       updatedAt: "",
       source: "curated",
+      isCurated: true,
     });
 
     if (project.secondaryRepoUrl) {
@@ -97,13 +99,14 @@ function buildCuratedRepos(): KnowledgeGitHubRepo[] {
         repos.push({
           name: `${project.name} (Backend)`,
           url: project.secondaryRepoUrl,
-          description: `Production ML / API backend repository for ${project.name}.`,
+          description: `Production FastAPI ML inference backend for ${project.name} deployed on Hugging Face Spaces.`,
           language: "Python",
           topics: project.tags,
           stars: 0,
-          homepage: null,
+          homepage: "https://charleschtsoi-lunglens-backend.hf.space",
           updatedAt: "",
           source: "curated",
+          isCurated: true,
         });
       }
     }
@@ -119,12 +122,13 @@ function buildCuratedRepos(): KnowledgeGitHubRepo[] {
         name: prod.name,
         url: comp.repo.url,
         description: prod.oneLiner,
-        language: null,
+        language: "TypeScript",
         topics: [prod.status],
         stars: 0,
         homepage: comp.liveLinks?.[0]?.url ?? null,
         updatedAt: "",
         source: "curated",
+        isCurated: true,
       });
     }
   }
@@ -160,13 +164,14 @@ async function fetchLiveGitHubRepos(): Promise<KnowledgeGitHubRepo[] | null> {
       .map((r) => ({
         name: r.name,
         url: r.html_url,
-        description: r.description?.trim() || "Public repository by Charles Tsoi.",
+        description: r.description?.trim() || "",
         language: r.language,
         topics: Array.isArray(r.topics) ? r.topics : [],
         stars: r.stargazers_count ?? 0,
         homepage: r.homepage?.trim() || null,
         updatedAt: r.updated_at ?? "",
         source: "live" as const,
+        isCurated: false,
       }));
   } catch {
     return null;
@@ -193,18 +198,14 @@ function mergeRepos(
     const curated = curatedByUrl.get(key);
     merged.push({
       ...live,
-      // Combine live GitHub description with curated resume context when available
-      description: curated
-        ? `${curated.description}${
-            live.description && !curated.description.includes(live.description)
-              ? ` (GitHub: ${live.description})`
-              : ""
-          }`
-        : live.description,
+      name: curated ? curated.name : live.name,
+      description: curated ? curated.description : live.description,
+      language: live.language || curated?.language || null,
       topics: Array.from(
         new Set([...(live.topics ?? []), ...(curated?.topics ?? [])])
       ),
-      homepage: live.homepage || curated?.homepage || null,
+      homepage: curated?.homepage || live.homepage || null,
+      isCurated: Boolean(curated),
     });
   }
 
@@ -213,7 +214,13 @@ function mergeRepos(
     if (!seen.has(key)) merged.push(curated);
   }
 
-  return merged;
+  // Rank curated flagship repos first, then well-described repos with stars, then others
+  return merged.sort((a, b) => {
+    const aTier = a.isCurated ? 3 : a.description ? 2 : 1;
+    const bTier = b.isCurated ? 3 : b.description ? 2 : 1;
+    if (bTier !== aTier) return bTier - aTier;
+    return (b.stars ?? 0) - (a.stars ?? 0);
+  });
 }
 
 export async function getKnowledgeSnapshot(): Promise<KnowledgeSnapshot> {
